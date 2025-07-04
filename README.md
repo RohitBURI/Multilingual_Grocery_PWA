@@ -86,10 +86,5 @@ npx expo start
 
 ---
 
-## 📇 Work in Progress
+## 📇 Work is in Progress
 
-* Voice input (speech-to-text)
-* Image input using Tesseract.js (OCR)
-* Shop discovery & integration
-* Persistent local storage
-* Still lot of work is there to do
