@@ -23,7 +23,7 @@ react-native-vector-icons, expo-font
 git clone https://github.com/your-username/grocery-multilingual-app.git
 1.cd grocery-multilingual-app
 2. npm instal 
- # or
+  or
  yarn install
 3.npx expo start
 4.Scan the QR code using Expo Go mobile app
