@@ -40,6 +40,16 @@ npx expo start
 
 ## 📲 Usage – Step by Step
 
+### 📂 **Splash Screen**
+
+* This is the **first screen** users see.
+* It shows the **app logo** while the app is loading.
+* Once all resources are loaded, it **automatically navigates** to the next screen.
+* The duration depends on how fast the app loads.
+* Commonly referred to as the **"app launching screen"**.
+
+---
+
 ### 🟡 **Language Selection Screen**
 
 * **Toggle ON (Location-Based):**
@@ -78,4 +88,8 @@ npx expo start
 
 ## 📇 Work in Progress
 
-
+* Voice input (speech-to-text)
+* Image input using Tesseract.js (OCR)
+* Shop discovery & integration
+* Persistent local storage
+* Still lot of work is there to do
