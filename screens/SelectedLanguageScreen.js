@@ -8,7 +8,8 @@ export default function SelectedLanguageScreen() {
   const navigation = useNavigation();
 
   const handleProceed = () => {
-    navigation.navigate("Home");
+    navigation.navigate("MainTabs");
+
   };
 
   return (
