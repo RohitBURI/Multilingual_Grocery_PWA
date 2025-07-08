@@ -20,35 +20,35 @@ import HeaderWithDiscovery from "../navigation/HeaderWithDiscovery";
 const mockTransliteration = {
   Hindi: {
     dal: "दाल", rice: "चावल", potato: "आलू", onion: "प्याज़", tomato: "टमाटर",
-    sugar: "चीनी", salt: "नमक", oil: "तेल", wheat: "गेहूं",
+    sugar: "चीनी", salt: "नमक", oil: "तेल", wheat: "गेहूं", milk: "दूध", bread: "ब्रेड", tea: "चाय",
   },
   Telugu: {
     dal: "పప్పు", rice: "బియ్యం", potato: "ఆలుగడ్డ", onion: "ఉల్లిపాయ", tomato: "టమోటా",
-    sugar: "చెక్కెర", salt: "ఉప్పు", oil: "నూనె", wheat: "గోధుమలు",
+    sugar: "చెక్కెర", salt: "ఉప్పు", oil: "నూనె", wheat: "గోధుమలు", milk: "పాలు", bread: "బ్రెడ్", tea: "చాయ్",
   },
   Marathi: {
     dal: "डाळ", rice: "तांदूळ", potato: "बटाटा", onion: "कांदा", tomato: "टोमॅटो",
-    sugar: "साखर", salt: "मीठ", oil: "तेल", wheat: "गहू",
+    sugar: "साखर", salt: "मीठ", oil: "तेल", wheat: "गहू", milk: "दूध", bread: "ब्रेड", tea: "चहा",
   },
   Kannada: {
     dal: "ಬೇಳೆ", rice: "ಅಕ್ಕಿ", potato: "ಆಲೂಗಡ್ಡೆ", onion: "ಈರುಳ್ಳಿ", tomato: "ಟೊಮೇಟೊ",
-    sugar: "ಸಕ್ಕರೆ", salt: "ಉಪ್ಪು", oil: "ಎಣ್ಣೆ", wheat: "ಗೋಧಿ",
+    sugar: "ಸಕ್ಕರೆ", salt: "ಉಪ್ಪು", oil: "ಎಣ್ಣೆ", wheat: "ಗೋಧಿ", milk: "ಹಾಲು", bread: "ಬ್ರೆಡ್", tea: "ಚಹಾ",
   },
   Tamil: {
     dal: "பருப்பு", rice: "அரிசி", potato: "உருளைக்கிழங்கு", onion: "வெங்காயம்", tomato: "தக்காளி",
-    sugar: "சர்க்கரை", salt: "உப்பு", oil: "எண்ணெய்", wheat: "கோதுமை",
+    sugar: "சர்க்கரை", salt: "உப்பு", oil: "எண்ணெய்", wheat: "கோதுமை", milk: "பால்", bread: "ரொட்டி", tea: "தேநீர்",
   },
   Bengali: {
     dal: "ডাল", rice: "চাল", potato: "আলু", onion: "পেঁয়াজ", tomato: "টমেটো",
-    sugar: "চিনি", salt: "লবণ", oil: "তেল", wheat: "গম",
+    sugar: "চিনি", salt: "লবণ", oil: "তেল", wheat: "গম", milk: "দুধ", bread: "পাউরুটি", tea: "চা",
   },
   Gujarati: {
     dal: "દાળ", rice: "ચોખા", potato: "બટાકા", onion: "દુંગળી", tomato: "ટમેટા",
-    sugar: "ખાંડ", salt: "મીઠું", oil: "તેલ", wheat: "ગહૂં",
+    sugar: "ખાંડ", salt: "મીઠું", oil: "તેલ", wheat: "ગહૂં", milk: "દૂધ", bread: "બ્રેડ", tea: "ચા",
   },
   English: {
     dal: "dal", rice: "rice", potato: "potato", onion: "onion", tomato: "tomato",
-    sugar: "sugar", salt: "salt", oil: "oil", wheat: "wheat",
+    sugar: "sugar", salt: "salt", oil: "oil", wheat: "wheat", milk: "milk", bread: "bread", tea: "tea",
   },
 };
 
@@ -64,6 +64,11 @@ export default function HomeScreen() {
     const isEnglish = /^[a-zA-Z\s]+$/.test(finalText);
     if (isEnglish && mockTransliteration[inputLanguage]) {
       finalText = mockTransliteration[inputLanguage][finalText] || finalText;
+    }
+    if (itemList.includes(finalText)) {
+      Alert.alert("Duplicate", "This item is already added.");
+      setInputText("");
+      return;
     }
     setItemList([...itemList, finalText]);
     setInputText("");
@@ -102,9 +107,11 @@ export default function HomeScreen() {
   };
 
   const handleShareList = async () => {
-    const message = translatedList.map((item, idx) => `${idx + 1}. ${item}`).join("\n");
+    const original = itemList.map((item, idx) => `${idx + 1}. ${item}`).join("\n");
+    const translated = translatedList.map((item, idx) => `${idx + 1}. ${item}`).join("\n");
+    const message = `📝 Original List:\n${original}\n\n🌐 Translated List:\n${translated}`;
     try {
-      await Share.share({ message: `My Grocery List:\n${message}` });
+      await Share.share({ message });
     } catch (e) {
       console.log("Share error:", e);
     }

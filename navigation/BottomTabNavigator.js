@@ -1,11 +1,9 @@
-// navigation/BottomTabNavigator.js
-
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import HomeScreen from '../screens/HomeScreen';
-import SavedScreen from '../screens/SavedListScreen'; // example screen
-import NotificationScreen from '../screens/NotificationsScreen'; // example screen
-import ProfileScreen from '../screens/ProfileScreen'; // example screen
+import SavedScreen from '../screens/SavedListScreen'; 
+import NotificationScreen from '../screens/NotificationsScreen'; 
+import ProfileScreen from '../screens/ProfileScreen';
 import  SettingsScreen from '../screens/SettingsScreen';
 import { Ionicons } from '@expo/vector-icons';
 

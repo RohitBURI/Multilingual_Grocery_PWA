@@ -34,7 +34,7 @@ export default function HeaderWithDiscovery() {
       </TouchableOpacity>
 
       <View style={styles.iconsRow}>
-        {/* Removed Home & Notifications icons as requested */}
+     
         <Text style={styles.logoText}>🛒 AppLogo</Text>
         <TouchableOpacity onPress={handleLanguageClick}>
           <Ionicons name="language-outline" size={28} color="#1F2937" />
